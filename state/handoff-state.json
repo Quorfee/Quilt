@@ -1,0 +1,9 @@
+{
+  "stage": "stage0_host",
+  "updated_by": "bootstrap-zip-v2",
+  "status": "pending",
+  "completed_checks": [],
+  "notes": [
+    "Extract into Quilt repo, configure SOPS+age (see secrets/README.md), run ./scripts/doctor.sh"
+  ]
+}

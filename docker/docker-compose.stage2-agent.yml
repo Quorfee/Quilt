@@ -1,0 +1,23 @@
+services:
+  local-agent-runner:
+    image: python:3.12-slim
+    container_name: quilt-local-agent
+    working_dir: /workspace
+    volumes:
+      - ../:/workspace
+    environment:
+      STORAGE_MODE: ${STORAGE_MODE:-local}
+      SECRET_PROVIDER: ${SECRET_PROVIDER:-env}
+      DOCKER_SECRETS_DIR: /run/secrets
+      LOCAL_DATA_ROOT: ${LOCAL_DATA_ROOT:-/srv/quilt}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-minio:9000}
+      MINIO_USE_SSL: ${MINIO_USE_SSL:-false}
+      MINIO_BRONZE_BUCKET: ${MINIO_BRONZE_BUCKET:-bronze}
+      MINIO_SILVER_BUCKET: ${MINIO_SILVER_BUCKET:-silver}
+      LOCAL_AGENT_NAME: ${LOCAL_AGENT_NAME:-local.agent}
+      LOCAL_LLM_BASE_URL: ${LOCAL_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-qwen2.5-coder:7b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["sh", "-c", "sleep infinity"]
+    restart: unless-stopped

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quilt Handoff State",
+  "type": "object",
+  "required": [
+    "stage",
+    "updated_by",
+    "status"
+  ],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "enum": [
+        "stage0_host",
+        "stage1_core",
+        "stage2_agent",
+        "complete"
+      ]
+    },
+    "updated_by": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "blocked",
+        "ready"
+      ]
+    },
+    "completed_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

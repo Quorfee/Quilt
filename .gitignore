@@ -1,0 +1,8 @@
+.env
+.dlt/secrets.toml
+secrets/*.env
+!secrets/*.example
+!secrets/*.sops
+__pycache__/
+*.pyc
+.pytest_cache/

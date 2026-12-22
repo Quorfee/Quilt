@@ -1,0 +1,15 @@
+entity: OrderSummary
+domain: commerce
+grain: currency
+owner: data-platform
+lineage:
+  source: dlt.orders
+  bronze: bronze/orders/*.parquet
+  silver: silver/orders/summary.parquet
+measures:
+  - name: order_count
+    sql: COUNT(*)
+  - name: revenue
+    sql: SUM(total)
+dimensions:
+  - name: currency
